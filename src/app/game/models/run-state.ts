@@ -1,0 +1,1 @@
+export type Runstate = 'idle' | 'running' | 'paused' | 'defeat'

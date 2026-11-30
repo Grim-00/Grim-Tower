@@ -1,0 +1,74 @@
+<section class="battle-panel">
+  @if (game.snapshot(); as state) {
+    <header class="battle-header">
+      <div class="wave-info">
+        <span class="label">Current wave</span>
+        <h2>{{ state.wave }}</h2>
+      </div>
+
+      <div class="wave-status">
+        @if (state.runState === 'defeat') {
+          <span>Defeat</span>
+        } @else if (state.runState === 'paused') {
+          <span>Paused</span>
+        } @else if (state.waveState === 'preparation') {
+          <span>
+            Next wave in
+            {{ state.remainingPreparation | number: '1.1-1' }}s
+          </span>
+        } @else {
+          <span>Spawning</span>
+        }
+
+        <span class="label"> Kills: {{ state.kills }} </span>
+      </div>
+    </header>
+  }
+
+  <div class="battlefield">
+    <canvas #battleCanvas width="600" height="600"></canvas>
+
+    @if (game.runState() === 'defeat') {
+      <div class="defeat-overlay">
+        <h2>Run ended</h2>
+
+        <p>Wave {{ game.wave() }}</p>
+
+        <span>
+          +{{ game.snapshot()?.manaOrbsEarned }}
+          Mana Orbs
+        </span>
+
+        <button (click)="game.restartRun()">Start new run</button>
+      </div>
+    }
+  </div>
+
+  @if (game.snapshot(); as state) {
+    <div class="health-section">
+      <div class="health-info">
+        <span>Health</span>
+        <span>
+          {{ state.health | number: '1.0-1' }}
+          /
+          {{ state.maxHealth | number: '1.0-1' }}
+        </span>
+      </div>
+
+      <div class="health-bar">
+        <div class="health-fill" [style.width.%]="game.healthPercentage()"></div>
+      </div>
+    </div>
+
+    <footer class="battle-controls">
+      <span class="label">
+        DPS:
+        {{ state.damage * state.attackSpeed | number: '1.0-1' }}
+      </span>
+
+      <button [disabled]="state.runState === 'defeat'" (click)="game.togglePause()">
+        {{ state.runState === 'paused' ? 'Resume' : 'Pause' }}
+      </button>
+    </footer>
+  }
+</section>

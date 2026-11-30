@@ -1,0 +1,67 @@
+<section class="upgrades">
+  <header class="upgrades-header">
+    <div>
+      <span class="eyebrow">Run progression</span>
+      <h2>Combat upgrades</h2>
+    </div>
+
+    <div class="energy">⚡ {{ game.energy() | number }}</div>
+  </header>
+
+  <div class="purchase-options">
+    @for (option of buyOptions; track option.value) {
+      <button
+        [class.active]="game.buyAmount() === option.value"
+        (click)="game.setBuyAmount(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+
+  <div class="upgrade-list">
+    @for (upgrade of game.upgrades(); track upgrade.id) {
+      <article class="upgrade-card">
+        <div class="upgrade-info">
+          <h3>{{ upgrade.name }}</h3>
+
+          <span class="upgrade-level"> Level {{ upgrade.level }} </span>
+
+          <div class="stat-preview">
+            <span>
+              {{ upgrade.currentValue | number: '1.0-2' }}
+            </span>
+
+            @if (upgrade.purchaseQuantity > 0) {
+              <span class="arrow">→</span>
+
+              <span class="next-value">
+                {{ upgrade.nextValue | number: '1.0-2' }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <button
+          class="purchase-button"
+          [disabled]="!upgrade.canBuy || game.runState() !== 'running'"
+          (click)="game.buyUpgrade(upgrade.id)"
+        >
+          @if (upgrade.purchaseQuantity > 0) {
+            <span> ⚡ {{ upgrade.purchaseCost | number }} </span>
+
+            <small> +{{ upgrade.purchaseQuantity }} Lv. </small>
+          } @else if (upgrade.nextCost !== null) {
+            <span> ⚡ {{ upgrade.nextCost | number }} </span>
+
+            <small>+1 Lv.</small>
+          } @else {
+            <span>Unavailable</span>
+          }
+        </button>
+      </article>
+    }
+  </div>
+
+  <p class="upgrade-notice">All Energy upgrades reset after the run.</p>
+</section>

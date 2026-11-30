@@ -1,0 +1,228 @@
+:host {
+    display: block;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.game-layout {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+// HEADER
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+
+    gap: 20px;
+    padding: 16px 24px;
+
+    background: #211b2a;
+    border-bottom: 1px solid var(--border-primary);
+
+    .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        h1 {
+            margin: 0;
+
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+    }
+
+    .currencies {
+        display: flex;
+        gap: 32px;
+
+        .currency {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .currency-label {
+                font-size: 11px;
+                color: var(--text-secondary);
+            }
+
+            strong {
+                font-size: 20px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            &.energy {
+                color: var(--energy);
+            }
+
+            &.mana-orbs {
+                color: var(--mana-orb);
+            }
+        }
+    }
+}
+
+// MAIN LAYOUT
+
+.game-content {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    grid-template-rows: minmax(0, 1fr);
+
+    flex: 1 1 0;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 0;
+
+    gap: 16px;
+    padding: 16px;
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    > app-battle {
+        min-width: 0;
+        min-height: 0;
+    }
+}
+
+// MANAGEMENT PANEL
+
+.management-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: var(--bg-panel);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    .management-tabs {
+        display: flex;
+        flex-shrink: 0;
+
+        gap: 6px;
+        padding: 10px;
+
+        overflow-x: auto;
+
+        border-bottom: 1px solid var(--border-primary);
+
+        button {
+            flex: 1;
+
+            padding: 10px 12px;
+
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+
+            white-space: nowrap;
+
+            transition:
+                background 150ms,
+                color 150ms,
+                border-color 150ms;
+
+            &:hover {
+                color: var(--text-primary);
+                background: var(--bg-card);
+            }
+
+            &.active {
+                color: var(--text-primary);
+                background: var(--bg-interactive);
+                border-color: var(--border-secondary);
+            }
+        }
+    }
+
+    .management-content {
+        flex: 1 1 0;
+
+        min-width: 0;
+        min-height: 0;
+
+        padding: 20px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        overscroll-behavior: contain;
+    }
+
+    .placeholder {
+        padding: 40px 10px;
+        text-align: center;
+        color: var(--text-muted);
+
+        h2 {
+            color: var(--text-secondary);
+        }
+    }
+}
+
+// RESPONSIVE
+
+@media (max-width: 900px) {
+    :host {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .game-layout {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .game-header {
+        flex-wrap: wrap;
+    }
+
+    .game-content {
+        flex: none;
+
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+
+        overflow: visible;
+    }
+
+    .management-panel {
+        min-height: 400px;
+
+        .management-content {
+            flex: 1 1 auto;
+            overflow: visible;
+        }
+    }
+}

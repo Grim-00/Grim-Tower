@@ -1,0 +1,67 @@
+<div class="game-layout">
+  <header class="game-header">
+    <div class="brand">
+      <h1>Grim Tower</h1>
+      <span>Alpha 0.1</span>
+    </div>
+
+    <div class="currencies">
+      <div class="currency energy">
+        <span class="currency-label">Energy</span>
+        <strong>
+          {{ game.energy() | number }}
+        </strong>
+      </div>
+
+      <div class="currency mana-orbs">
+        <span class="currency-label">Mana Orbs</span>
+        <strong>
+          {{ game.manaOrbs() | number }}
+        </strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-content">
+    <app-battle-screen />
+
+    <section class="management-panel">
+      <nav class="management-tabs">
+        @for (tab of tabs; track tab.id) {
+          <button [class.active]="activeTab() === tab.id" (click)="activeTab.set(tab.id)">
+            {{ tab.name }}
+          </button>
+        }
+      </nav>
+
+      <div class="management-content">
+        @switch (activeTab()) {
+          @case ('upgrades') {
+            <app-upgrade-panel />
+          }
+
+          @case ('factory') {
+            <div class="placeholder">
+              <h2>Arcane Factory</h2>
+              <p>Not yet implemented.</p>
+            </div>
+          }
+
+          @case ('alchemy') {
+            <div class="placeholder">
+              <h2>Alchemy</h2>
+              <p>Not yet implemented.</p>
+            </div>
+          }
+
+          @case ('research') {
+            <div class="placeholder">
+              <h2>Research Laboratory</h2>
+              <p>Not yet implemented.</p>
+            </div>
+          }
+        }
+      </div>
+    </section>
+  </main>
+</div>
